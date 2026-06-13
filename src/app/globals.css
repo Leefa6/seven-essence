@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* ─── Seven Essence — Editorial Luxury Design System ─── */
+@theme {
+  /* ── Core palette ── */
+  --color-near-black:   #0d0d0e;
+  --color-charcoal:     #1e1e20;
+  --color-espresso:     #2d2a26;
+  --color-warm-beige:   #d2c6b3;
+  --color-soft-cream:   #e8e2d7;
+  --color-ivory:        #f7f2ea;
+  --color-muted-gold:   #bfa47a;
+  --color-burnt-copper: #a46a3e;
+
+  /* ── Compatibility aliases (used by shared components) ── */
+  --color-matte-black: #0d0d0e;
+  --color-camel:       #a46a3e;
+  --color-greige:      #d2c6b3;
+  --color-glow:        #bfa47a;
+  --color-sage:        #8a836e;
+  --color-oak:         #bfa47a;
+  --color-canvas:      #f7f2ea;
+  --color-surface:     #ffffff;
+  --color-ink:         #0d0d0e;
+  --color-steel:       #8a836e;
+
+  /* ── Typography ── */
+  --font-sans:  var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+
+  /* ── Easing ── */
+  --ease-luxury:   cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-ivory font-sans text-near-black antialiased;
+  }
+
+  ::selection {
+    background: #bfa47a40;
+    color: #0d0d0e;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  /* ── Transitions ── */
+  .transition-luxury {
+    transition-timing-function: var(--ease-luxury);
+    transition-duration: 600ms;
+  }
+  .transition-entrance {
+    transition-timing-function: var(--ease-entrance);
+    transition-duration: 800ms;
+  }
+
+  /* ── Film grain overlay ── */
+  .grain-overlay::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ── Hero ambient mesh (light version) ── */
+  .mesh-ambient {
+    background:
+      radial-gradient(ellipse 70% 55% at 90% 10%, rgba(191,164,122,0.18), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 5%  90%, rgba(164,106,62,0.12), transparent 50%);
+  }
+
+  /* ── Plaster texture overlay ── */
+  .texture-plaster {
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  /* ── Section containers ── */
+  .section-container {
+    @apply mx-auto max-w-[1400px] px-6 md:px-10 lg:px-14;
+  }
+
+  /* ── Editorial text balance ── */
+  .text-balance { text-wrap: balance; }
+
+  /* ── Eyebrow label ── */
+  .eyebrow {
+    @apply font-sans text-[10px] font-semibold uppercase tracking-[0.3em];
+  }
+
+  /* ── Diagonal clip for section breaks ── */
+  .clip-diagonal-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  }
+  .clip-diagonal-top {
+    clip-path: polygon(0 8%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* ── Ink brush stroke SVG bg ── */
+  .brush-stroke-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cpath d='M50 480 Q200 460 400 490 Q600 520 760 470' stroke='%23bfa47a' stroke-width='3' fill='none' opacity='0.15' stroke-linecap='round'/%3E%3Cpath d='M80 510 Q250 500 450 515 Q620 530 740 505' stroke='%23bfa47a' stroke-width='1.5' fill='none' opacity='0.1' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size: cover;
+  }
+}
